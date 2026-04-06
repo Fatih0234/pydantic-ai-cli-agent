@@ -1,36 +1,36 @@
-# Convenient Aliases for Prattle
+# Convenient Aliases for PydanticAI CLI
 
 Add these to your shell configuration (~/.bashrc, ~/.zshrc, etc.) for easier access:
 
 ```bash
-# Prattle alias - run from anywhere
-alias prattle='python /path/to/prattle/prattle.py'
+# PydanticAI CLI alias - run from anywhere
+alias pai='python /path/to/pydantic-ai-cli-agent/pai.py'
 
 # Or if you have a virtual environment
-alias prattle='source /path/to/prattle/venv/bin/activate && python /path/to/prattle/prattle.py'
+alias pai='source /path/to/pydantic-ai-cli-agent/venv/bin/activate && python /path/to/pydantic-ai-cli-agent/pai.py'
 ```
 
 ## Quick Setup Example
 
 ```bash
 # In your shell config file
-echo 'alias prattle="cd ~/git/prattle && source venv/bin/activate && python prattle.py"' >> ~/.bashrc
+echo 'alias pai="cd ~/git/pydantic-ai-cli-agent && source venv/bin/activate && python pai.py"' >> ~/.bashrc
 source ~/.bashrc
 
 # Now you can run from anywhere:
-prattle
+pai
 ```
 
 ## Alternative: Add to PATH
 
-Make prattle.py executable and add to your PATH:
+Make pai.py executable and add to your PATH:
 
 ```bash
-chmod +x prattle.py
+chmod +x pai.py
 
 # Add to ~/.bashrc or ~/.zshrc
-export PATH="$PATH:/path/to/prattle"
+export PATH="$PATH:/path/to/pydantic-ai-cli-agent"
 
 # Now you can run:
-prattle.py
+pai.py
 ```

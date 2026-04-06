@@ -1,4 +1,4 @@
-"""LLM Backend implementations for Prattle.
+"""LLM Backend implementations for PydanticAI CLI.
 
 This package provides provider-neutral backend implementations for various LLM providers.
 The UI layer should only depend on the base protocol, not on specific implementations.

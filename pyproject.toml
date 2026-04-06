@@ -1,7 +1,7 @@
 [project]
-name = "prattle"
+name = "pydanticai-cli"
 version = "0.1.0"
-description = "A terminal-based AI chat client with persistent memory"
+description = "A terminal-based AI coding-agent CLI with persistent memory"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "ISC"}
@@ -17,7 +17,7 @@ pydanticai = ["pydantic-ai>=0.0.50"]
 all = ["pydantic-ai>=0.0.50"]
 
 [project.scripts]
-prattle = "prattle:main"
+pai = "pai:main"
 
 [build-system]
 requires = ["setuptools>=68.0"]

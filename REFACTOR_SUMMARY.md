@@ -1,12 +1,12 @@
-# Refactor Complete: Provider-Neutral Backend Layer
+# Provider-Neutral Backend Layer Implementation
 
 ## Summary
 
-Successfully refactored Prattle to use a provider-neutral backend architecture. The app now supports multiple LLM providers through a clean abstraction layer while maintaining full backward compatibility with existing OpenRouter functionality.
+Successfully implemented a provider-neutral backend architecture for PydanticAI CLI. The app now supports multiple LLM providers through a clean abstraction layer while maintaining full backward compatibility with existing OpenRouter functionality.
 
-## What Changed
+## Architecture Changes
 
-### New Architecture
+### New Structure
 
 ```
 src/
@@ -130,4 +130,6 @@ The UI layer now depends only on the `ChatBackend` protocol, not on specific imp
 - Future migration to different LLM services
 - Clean separation of concerns
 
-The refactor maintains all existing functionality while opening the door for PydanticAI integration and future enhancements.
+The implementation maintains all existing functionality while opening the door for PydanticAI integration and future enhancements.
+
+See [AGENTS.md](AGENTS.md) for contributor guidelines and project direction.

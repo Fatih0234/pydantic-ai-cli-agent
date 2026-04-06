@@ -2,7 +2,7 @@
 
 ## Setup
 
-1. **Install Prattle:**
+1. **Install the CLI:**
    ```bash
    # Create virtual environment (recommended)
    python3 -m venv venv
@@ -14,27 +14,27 @@
 
 2. **Configure your API key:**
    
-   Prattle automatically creates `settings.json` on first run. You need to add your OpenRouter API key:
+   The CLI automatically creates `settings.json` on first run. You need to add your OpenRouter API key:
    
    - Get your key at: https://openrouter.ai/keys
-   - Run Prattle: `python prattle.py`
+   - Run the CLI: `python pai.py`
    - Use `/settings` command or press `Ctrl+,`
    - Enter your API key and save
 
-## Running Prattle
+## Running the CLI
 
 ```bash
 # With virtual environment (recommended)
 source venv/bin/activate
-python prattle.py
+python pai.py
 
 # Or make executable and run directly
-chmod +x prattle.py
-./prattle.py
+chmod +x pai.py
+./pai.py
 ```
 
 **What happens on first run:**
-- Prattle checks if dependencies are installed
+- The CLI checks if dependencies are installed
 - Creates `settings.json` automatically
 - Sets up required directories
 - Prompts you to configure API key
@@ -61,7 +61,7 @@ chmod +x prattle.py
 - Save and restart
 
 **Missing dependencies error:**
-- Prattle will tell you exactly what's missing
+- The CLI will tell you exactly what's missing
 - Follow the instructions it provides to install dependencies
 - If using virtual environment: activate it first with `source venv/bin/activate`
 - Then run: `pip install -e .`

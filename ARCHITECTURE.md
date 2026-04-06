@@ -1,8 +1,8 @@
-# Prattle Architecture Refactor: Provider-Neutral Backend Layer
+# PydanticAI CLI Architecture: Provider-Neutral Backend Layer
 
 ## Summary
 
-This document describes the architecture changes made to Prattle to support multiple LLM providers through a provider-neutral backend abstraction layer.
+This document describes the architecture of PydanticAI CLI, which supports multiple LLM providers through a provider-neutral backend abstraction layer inspired by [Pi](https://pi.ai/).
 
 ## Architecture Overview
 
@@ -10,7 +10,7 @@ This document describes the architecture changes made to Prattle to support mult
 
 ```
 ┌─────────────────────────────────────┐
-│           PrattleApp                │
+│           CLIApp                    │
 │  ┌───────────────────────────────┐  │
 │  │      Textual TUI Layer        │  │
 │  └───────────────────────────────┘  │
@@ -26,7 +26,7 @@ This document describes the architecture changes made to Prattle to support mult
 
 ```
 ┌─────────────────────────────────────┐
-│           PrattleApp                │
+│           CLIApp                    │
 │  ┌───────────────────────────────┐  │
 │  │      Textual TUI Layer        │  │
 │  └───────────────────────────────┘  │
@@ -45,11 +45,11 @@ This document describes the architecture changes made to Prattle to support mult
 └─────────────────────────────────────┘
 ```
 
-## Key Changes
+## Key Components
 
-### 1. New Backend Package (`src/backends/`)
+### 1. Backend Package (`src/backends/`)
 
-Created a new package structure for LLM backends:
+The provider-neutral backend package:
 
 ```
 src/backends/
@@ -89,23 +89,22 @@ Supports:
 - `provider: "openrouter"` - Uses OpenRouter API
 - `provider: "pydanticai"` - Uses PydanticAI (requires `pip install pydantic-ai`)
 
-### 4. Updated Components
+### 4. Component Integration
 
 #### `app.py`
-- Changed `self.openrouter` → `self.backend`
 - Uses `create_backend()` for initialization
-- Context dict passes `"backend"` instead of `"openrouter"`
+- Context dict passes `"backend"` instead of provider-specific keys
 
 #### `commands.py`
 - Updated to use `context["backend"]`
 - All commands work with generic backend interface
 
 #### `memory.py`
-- Changed `self.client` → `self.backend`
 - Uses `ChatBackend` protocol type hint
+- Memory extraction through backend abstraction
 
 #### `settings_ui.py`
-- Updated labels to be provider-neutral
+- Provider-neutral labels
 - Maintains backward compatibility with existing settings
 
 ### 5. Backward Compatibility
@@ -122,7 +121,7 @@ from backends import OpenRouterBackend, UsageInfo
 
 ## Configuration
 
-### New Settings Format
+### Settings Format
 
 ```json
 {
@@ -242,7 +241,7 @@ Then update `settings.json`:
 Run the app to verify everything works:
 
 ```bash
-python prattle.py
+python pai.py
 ```
 
 Test imports:
@@ -252,16 +251,16 @@ from backends import create_backend, ChatBackend, ModelInfo, UsageInfo
 from backends.openrouter_backend import OpenRouterBackend
 ```
 
-## Files Modified
+## Files
 
-- `src/app.py` - Use generic backend
-- `src/commands.py` - Use backend context
-- `src/memory.py` - Use ChatBackend protocol
-- `src/settings_ui.py` - Provider-neutral labels
+- `src/app.py` - TUI application using generic backend
+- `src/commands.py` - Commands using backend context
+- `src/memory.py` - Memory management with ChatBackend protocol
+- `src/settings_ui.py` - Provider-neutral settings UI
 - `src/openrouter.py` - Backward compatibility shim
-- `pyproject.toml` - Added optional pydanticai dependency
+- `pyproject.toml` - Optional pydanticai dependency
 
-## Files Added
+## Backend Package
 
 - `src/backends/__init__.py` - Package exports
 - `src/backends/base.py` - Protocol and value objects
@@ -269,14 +268,26 @@ from backends.openrouter_backend import OpenRouterBackend
 - `src/backends/openrouter_backend.py` - OpenRouter implementation
 - `src/backends/pydanticai_backend.py` - PydanticAI scaffold
 
-## Acceptance Criteria
+## Design Principles
 
-- ✅ App still launches
-- ✅ TUI still works
-- ✅ No OpenRouter-specific objects in core UI logic
-- ✅ Backend abstraction exists and is used consistently
+- ✅ App launches successfully
+- ✅ TUI works correctly
+- ✅ No provider-specific objects in core UI logic
+- ✅ Backend abstraction used consistently
 - ✅ OpenRouter works through new abstraction
 - ✅ Clear path for PydanticAI implementation
 - ✅ Configuration is provider-neutral
-- ✅ Code is cleaner than before
+- ✅ Clean separation of concerns
 - ✅ Migration notes provided
+
+## Philosophy
+
+The UI layer depends only on the `ChatBackend` protocol, not on specific implementations. This enables:
+
+- Easy addition of new providers
+- Testing with mock backends
+- Future migration to different LLM services
+- Clean separation of concerns
+- Foundation for tool-enabled coding agents
+
+See [AGENTS.md](AGENTS.md) for contributor guidelines and project direction.

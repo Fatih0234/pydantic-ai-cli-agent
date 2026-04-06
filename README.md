@@ -1,8 +1,6 @@
-# Prattle
+# PydanticAI CLI
 
-/'prætəl/  - *speak (about unimportant matters) rapidly and incessantly*
-
-A terminal-based AI chat client with persistent memory and intelligent context management.
+A terminal-based AI coding-agent CLI with persistent memory and intelligent context management.
 
 **This project is in extremely early development. Things will break, UIs will change, and chats might not be forward compatible. Don't expect this to be perfect.**
 
@@ -26,8 +24,8 @@ A terminal-based AI chat client with persistent memory and intelligent context m
 
 ```bash
 # Clone the repository
-git clone https://github.com/tylxr59/prattle.git
-cd prattle
+git clone https://github.com/Fatih0234/pydantic-ai-cli-agent.git
+cd pydantic-ai-cli-agent
 
 # Create virtual environment (recommended, especially on Arch Linux)
 python3 -m venv venv
@@ -41,8 +39,8 @@ cp .env.example .env
 # Edit .env and add your OpenRouter API key
 nano .env  # or use your preferred editor
 
-# Run Prattle (it auto-generates config on first run)
-python prattle.py
+# Run the CLI (it auto-generates config on first run)
+python pai.py
 ```
 
 ### Optional: PydanticAI Support
@@ -69,7 +67,7 @@ Then update `settings.json`:
 - Add it to `.env` file: `OPENROUTER_API_KEY=your_key_here`
 - Never commit your `.env` file to version control (it's in `.gitignore`)
 
-On first run, Prattle will automatically:
+On first run, the CLI will automatically:
 - Create `settings.json` with default configuration (no API key stored here for security)
 - Set up required directories (`chats/`, `context/`)
 - Generate default system prompt and memories files
@@ -78,7 +76,9 @@ You can also configure your API key through the UI with `Ctrl+,` (Settings).
 
 ## Architecture
 
-Prattle now uses a provider-neutral backend architecture. See [ARCHITECTURE.md](ARCHITECTURE.md) for details.
+This project uses a provider-neutral backend architecture inspired by [Pi](https://pi.ai/). See [ARCHITECTURE.md](ARCHITECTURE.md) for details.
+
+The Textual TUI serves as a frontend shell, while the core runtime is provider-neutral and designed for future tool-enabled coding agents.
 
 ## License
 
@@ -88,7 +88,10 @@ Prattle now uses a provider-neutral backend architecture. See [ARCHITECTURE.md](
 
 Contributions welcome! Please feel free to submit issues and pull requests.
 
+See [AGENTS.md](AGENTS.md) for contributor guidelines and project direction.
+
 ## Acknowledgments
 
 - Built with [Textual](https://textual.textualize.io/) - amazing TUI framework
-- Powered by [OpenRouter](https://openrouter.ai/) - unified LLM API 
+- Powered by [OpenRouter](https://openrouter.ai/) - unified LLM API
+- Inspired by [Pi](https://pi.ai/) - provider-neutral agent architecture

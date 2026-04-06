@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Prattle - Terminal AI Chat Client
+PydanticAI CLI - Terminal AI Coding-Agent Interface
 
 Main entry point that handles initialization and launches the TUI application.
 """
@@ -43,7 +43,7 @@ def check_dependencies():
     
     if missing_deps:
         print("❌ Missing required dependencies!\n")
-        print("Prattle requires the following packages:")
+        print("PydanticAI CLI requires the following packages:")
         for dep in missing_deps:
             print(f"   • {dep}")
         print("\n📦 To install dependencies:\n")
@@ -60,10 +60,10 @@ def check_dependencies():
             print("   python3 -m venv venv")
             print("   source venv/bin/activate\n")
         
-        print("   # Install Prattle with dependencies")
+        print("   # Install with dependencies")
         print("   pip install -e .\n")
-        print("   # Then run Prattle")
-        print("   python prattle.py\n")
+        print("   # Then run")
+        print("   python pai.py\n")
         
         sys.exit(1)
 
@@ -104,7 +104,7 @@ def ensure_settings():
     settings_file.write_text(json.dumps(default_settings, indent=2))
     print("✓ Created settings.json")
     print("\n⚠️  Please configure your OpenRouter API key:")
-    print("   - Run Prattle and use /settings command (or press Ctrl+,)")
+    print("   - Run the CLI and use /settings command (or press Ctrl+,)")
     print("   - Or edit settings.json manually\n")
 
 
@@ -120,7 +120,7 @@ def ensure_directories():
     # Create default context files if they don't exist
     prompt_file = Path("context/prompt.md")
     if not prompt_file.exists():
-        prompt_file.write_text("""You are a helpful AI assistant integrated into a terminal chat application called Prattle.
+        prompt_file.write_text("""You are a helpful AI assistant integrated into a terminal chat application.
 
 Be concise, direct, and helpful in your responses. Format code with proper syntax highlighting using markdown code blocks. When explaining complex topics, break them down into clear steps.
 
@@ -168,7 +168,7 @@ def main():
     try:
         from src.app import main as app_main
         
-        print("🚀 Starting Prattle...\n")
+        print("🚀 Starting PydanticAI CLI...\n")
         app_main()
     
     except KeyboardInterrupt:

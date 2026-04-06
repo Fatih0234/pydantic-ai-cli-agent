@@ -198,8 +198,8 @@ class StatusBar(Static):
             self.cost = usage.total_cost
 
 
-class PrattleApp(App):
-    """Main Prattle TUI application."""
+class PydanticAIApp(App):
+    """Main PydanticAI CLI TUI application."""
     
     # Set theme from settings (will be updated in __init__)
     
@@ -1108,14 +1108,14 @@ def main():
         level=logging.INFO,
         format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
         handlers=[
-            logging.FileHandler('prattle.log')
+            logging.FileHandler('pydanticai-cli.log')
         ]
     )
     
-    logging.info("Starting Prattle application")
+    logging.info("Starting PydanticAI CLI application")
     
     try:
-        app = PrattleApp()
+        app = PydanticAIApp()
         app.run()
     except Exception as e:
         logging.critical(f"Fatal error: {e}", exc_info=True)

@@ -27,7 +27,7 @@ class OpenRouterBackend:
     BASE_URL = "https://openrouter.ai/api/v1"
     PROVIDER_NAME = "openrouter"
     
-    def __init__(self, api_key: str, app_name: str = "Prattle"):
+    def __init__(self, api_key: str, app_name: str = "PydanticAI CLI"):
         """Initialize the OpenRouter backend.
         
         Args:
@@ -123,7 +123,7 @@ class OpenRouterBackend:
         """
         headers = {
             "Authorization": f"Bearer {self.api_key}",
-            "HTTP-Referer": "https://github.com/tylxr59/prattle",
+            "HTTP-Referer": "https://github.com/Fatih0234/pydantic-ai-cli-agent",
             "X-Title": self.app_name,
             "Content-Type": "application/json"
         }
